@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lanternfall — Duel of the Night Market</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<canvas id="fireflies" aria-hidden="true"></canvas>
+
+<main id="stage">
+  <!-- Rival hero strip -->
+  <section class="hero-strip" id="rival-strip">
+    <div class="hero-portrait" id="rival-portrait"><span id="rival-glyph">♟</span></div>
+    <div class="hero-meta">
+      <div class="hero-name" id="rival-name">Old Fen</div>
+      <div class="hero-title" id="rival-title">Keeper of the First Gate</div>
+      <div class="hero-taunt" id="rival-taunt"></div>
+    </div>
+    <div class="hero-stats">
+      <div class="light-total" id="rival-light" title="Lantern-light (life)">🏮 22</div>
+      <div class="energy" id="rival-energy" title="Energy"></div>
+      <div class="deck-count" id="rival-deck" title="Cards left in deck">🂠 24</div>
+    </div>
+    <div class="hand hand-rival" id="rival-hand" aria-label="Rival hand"></div>
+  </section>
+
+  <!-- Battlefield -->
+  <section id="board">
+    <div class="lane" id="rival-lane" aria-label="Rival creatures"></div>
+    <div id="midline">
+      <span id="turn-banner">Your turn</span>
+      <span id="round-label">Round 1</span>
+      <span id="score-label">Score 0</span>
+    </div>
+    <div class="lane" id="player-lane" aria-label="Your creatures"></div>
+  </section>
+
+  <!-- Player strip -->
+  <section class="hero-strip" id="player-strip">
+    <div class="hero-portrait player"><span>✦</span></div>
+    <div class="hero-meta">
+      <div class="hero-name">You, the Lantern-bearer</div>
+      <div class="hero-title" id="gate-label">Gate 1 of 3</div>
+      <div class="hero-taunt" id="hint-line">Click a card, then a target. E ends the turn.</div>
+    </div>
+    <div class="hero-stats">
+      <div class="light-total" id="player-light" title="Lantern-light (life)">🏮 24</div>
+      <div class="energy" id="player-energy" title="Energy"></div>
+      <div class="deck-count" id="player-deck" title="Cards left in deck">🂠 26</div>
+    </div>
+    <button id="end-turn" type="button">End turn ⏎</button>
+  </section>
+
+  <section id="hand-row">
+    <div class="hand hand-player" id="player-hand" aria-label="Your hand"></div>
+  </section>
+
+  <aside id="log" aria-label="Battle log"></aside>
+  <div id="floaters" aria-hidden="true"></div>
+</main>
+
+<!-- Title screen -->
+<div class="overlay" id="title-screen">
+  <div class="panel title-panel">
+    <div class="title-lanterns" aria-hidden="true"><span>🏮</span><span>🏮</span><span>🏮</span></div>
+    <h1>Lanternfall</h1>
+    <p class="subtitle">Duel of the Night Market</p>
+    <p class="story">
+      Once a year the night market opens between dusk and dawn, and its
+      three gates are held by three duelists. Win with paper foxes, stone
+      lions and one very patient dumpling golem — and the last lantern of
+      the longest night is yours.
+    </p>
+    <div class="rival-cards" id="rival-cards"></div>
+    <button id="start-btn" type="button">Light your lantern — duel Old Fen</button>
+    <div class="howto">
+      <p><strong>Play:</strong> spend energy (◆) on creatures and spells.
+      Creatures attack once a turn; <em>Swift</em> ones strike at once,
+      <em>Guard</em> ones must be attacked first, <em>Drain</em> restores
+      your light. Reduce the rival's lantern-light 🏮 to zero.</p>
+      <p><strong>Keys:</strong> 1–7 select a card · ←/→ choose a target ·
+      Enter confirm · E end turn · R restart · M mute · H help</p>
+    </div>
+  </div>
+</div>
+
+<!-- End screen -->
+<div class="overlay hidden" id="end-screen">
+  <div class="panel end-panel">
+    <div class="end-glyph" id="end-glyph">🏮</div>
+    <h2 id="end-heading">Victory</h2>
+    <p id="end-text"></p>
+    <div class="end-stats" id="end-stats"></div>
+    <button id="end-btn" type="button">Continue</button>
+    <button id="end-again" type="button" class="ghost">Back to the market gate</button>
+  </div>
+</div>
+
+<!-- Help -->
+<div class="overlay hidden" id="help-screen">
+  <div class="panel">
+    <h2>How the duel works</h2>
+    <ul class="help-list">
+      <li>Each turn your energy refills and grows by one, up to 6 ◆. You draw a card; an empty deck burns 1 light per draw.</li>
+      <li>Click a card in hand, then click where it goes: an empty slot for a creature, a glowing target for a spell.</li>
+      <li>Click one of your ready creatures (gold ring), then an enemy creature or the rival's portrait to attack. Creatures trade damage.</li>
+      <li><strong>Swift</strong> attacks the turn it arrives. <strong>Guard</strong> must be attacked before other targets. <strong>Drain</strong> heals your hero for the damage dealt.</li>
+      <li>Arrival effects (spark, summon, rally, heal) trigger when the card is played.</li>
+      <li>Beat all three gate-keepers in a row to claim the last lantern. Score rewards fast, healthy wins.</li>
+    </ul>
+    <button id="help-close" type="button">Back to the duel</button>
+  </div>
+</div>
+
+<button id="mute-btn" type="button" title="Mute (M)">♪</button>
+<button id="help-btn" type="button" title="Help (H)">?</button>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
